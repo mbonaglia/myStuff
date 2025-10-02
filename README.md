@@ -222,3 +222,30 @@ For questions about the lateral shear interferometry analysis, please open an is
 ---
 
 **Note**: This analysis is based on the physics of lateral shear interferometry as described in Malacara's textbook. For the most accurate results, full image analysis of the interferogram would be recommended, but this parameter-based approach provides good estimates for most applications.
+
+# Workspace
+
+This repository now contains `charcompiler`, a small tool to compile a user-provided D&D 5e character sheet (PDF or image) into structured data and a minimal [dungeonsheets](https://pypi.org/project/dungeonsheets/) Python module.
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Usage
+
+```bash
+python -m charcompiler.cli compile /absolute/path/to/sheet.pdf --out /workspace/build --dump-text
+```
+
+Outputs:
+- `build/character.json` – parsed, normalized character fields
+- `build/character.py` – minimal dungeonsheets-compatible module (if dungeonsheets installed)
+- `build/raw_text.txt` – optional OCR dump
+
+Notes:
+- OCR quality varies; this is a heuristic parser. Review `raw_text.txt` and adjust as needed.
+- The rules helpers in `charcompiler/rules.py` implement 5e ability modifiers and proficiency bonuses by level (SRD).
